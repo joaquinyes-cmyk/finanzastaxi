@@ -511,7 +511,8 @@ function pintarAbonos(data) {
   pintarPendientes({ teTengo: data.teTengo.total, meTienes: data.meTienes.total });
   $("mt-total").textContent = fmt.format(c.total);
   $("mt-detalle").textContent =
-    `Suma de "${cuentaAbono === "teTengo" ? "Te tengo" : "Me tienes"}" de todas las jornadas: ${fmt.format(c.suma)} · Abonado / ajustado: ${fmt.format(c.pagado)}`;
+    `Suma de "${cuentaAbono === "teTengo" ? "Te tengo" : "Me tienes"}" de todas las jornadas: ${fmt.format(c.suma)} · Abonado / ajustado: ${fmt.format(c.pagado)}` +
+    (c.compensado > 0 ? ` · Compensado con ${cuentaAbono === "teTengo" ? "«Me tienes»" : "«Te tengo»"}: ${fmt.format(c.compensado)}` : "");
   // Lo abonado en el mes actual (me han pagado / he pagado), según la cuenta que se abre.
   const pm = data.pagadoMes;
   const lineaMes = $("ab-mes");
