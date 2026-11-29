@@ -454,9 +454,13 @@ async function pendientes(env, userId) {
     suma.meTienes += s.meTienes;
   }
   const abonos = await todas(env, "SELECT tipo, coalesce(sum(monto), 0) AS pagado FROM pagos_socio WHERE user_id = ? GROUP BY tipo", userId);
+  const bruto = (c) => suma[c] - Number(abonos.find((a) => a.tipo === CUENTAS[c])?.pagado ?? 0);
+  // Las dos cuentas se compensan: si debes 5 y te deben 35, quedan «Me tienes 30» y «Te tengo 0».
+  const neto = bruto("meTienes") - bruto("teTengo");
   const cuenta = (c) => {
     const pagado = Number(abonos.find((a) => a.tipo === CUENTAS[c])?.pagado ?? 0);
-    return { suma: r2(suma[c]), pagado: r2(pagado), total: r2(suma[c] - pagado) };
+    const propio = c === "meTienes" ? Math.max(neto, 0) : Math.max(-neto, 0);
+    return { suma: r2(suma[c]), pagado: r2(pagado), compensado: r2(Math.max(bruto(c), 0) - propio), total: r2(propio) };
   };
   return { teTengo: cuenta("teTengo"), meTienes: cuenta("meTienes") };
 }
