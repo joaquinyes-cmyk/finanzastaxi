@@ -412,7 +412,7 @@ function pintar(r, pend) {
   const solo = Number(r.porcentaje ?? 50) >= 100;
   document.querySelectorAll("#b-tetengo, #b-metienes, [data-abono]").forEach((b) => { b.disabled = solo; });
   document.querySelectorAll(".abonos, .boton.saldo").forEach((e) => e.classList.toggle("sin-socio", solo));
-  if (solo) $("n-mitad").textContent = "Trabajas solo (100%)";
+  if (solo) $("n-mitad").textContent = "💰 Tu ganancia (100%)";
   pintarPendientes(pend);
   $("h-tetengo").textContent = "Hoy: " + fmt.format(r.teTengo);
   $("h-metienes").textContent = "Hoy: " + fmt.format(r.meTienes);
