@@ -132,6 +132,8 @@
     .mes-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; }
     .mes-nav strong { text-transform: capitalize; }
     .resumen-mes { margin: .2rem 0 .8rem; padding: .7rem .9rem; border-radius: 16px; background: var(--crema); font-weight: 700; }
+    .boton:disabled, .sin-socio .boton:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; filter: grayscale(.6); }
+    .boton:disabled:active { transform: none; }
     #vaciar-dia { margin: 0 0 .6rem; }
     .historico li .saldo-h { width: 100%; font-size: .8rem; color: var(--gris); }
     .boton .hoy { font-size: .75rem; color: var(--gris); }

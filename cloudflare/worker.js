@@ -414,6 +414,7 @@ const aCent = (n) => Math.round(Number(n) * 100);
 // Se calcula en céntimos y la mitad se redondea hacia arriba (21,495 → 21,50), para que
 // «50 %» menos lo que guardas tú coincida exactamente con lo que se muestra.
 const saldoAuto = (f, porcentaje = 50) => {
+  if (pctDe(porcentaje) >= 100) return 0; // al 100 % trabajas solo: no hay otro socio y no se debe nada
   const guarda = aCent(f.otros) + aCent(f.efectivo) - aCent(f.gastos); // lo que guarda el conductor
   const total = guarda + aCent(f.tarjeta);
   const suyo = Math.sign(total) * Math.round(Math.abs(total) * pctDe(porcentaje) / 100 + 1e-9); // su parte
