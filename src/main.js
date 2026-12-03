@@ -408,6 +408,11 @@ function pintar(r, pend) {
   $("v-total").textContent = fmt.format(r.total);
   $("v-mitad").textContent = fmt.format(r.mitad);
   $("n-mitad").textContent = "½ " + pctTxt(r);
+  // Al 100 % trabajas solo: sin otro socio no hay Te tengo / Me tienes ni pagos entre socios.
+  const solo = Number(r.porcentaje ?? 50) >= 100;
+  document.querySelectorAll("#b-tetengo, #b-metienes, [data-abono]").forEach((b) => { b.disabled = solo; });
+  document.querySelectorAll(".abonos, .boton.saldo").forEach((e) => e.classList.toggle("sin-socio", solo));
+  if (solo) $("n-mitad").textContent = "Trabajas solo (100%)";
   pintarPendientes(pend);
   $("h-tetengo").textContent = "Hoy: " + fmt.format(r.teTengo);
   $("h-metienes").textContent = "Hoy: " + fmt.format(r.meTienes);
