@@ -415,8 +415,10 @@ const aCent = (n) => Math.round(Number(n) * 100);
 // «50 %» menos lo que guardas tú coincida exactamente con lo que se muestra.
 const saldoAuto = (f, porcentaje = 50) => {
   if (pctDe(porcentaje) >= 100) return 0; // al 100 % trabajas solo: no hay otro socio y no se debe nada
-  const guarda = aCent(f.otros) + aCent(f.efectivo) - aCent(f.gastos); // lo que guarda el conductor
-  const total = guarda + aCent(f.tarjeta);
+  // El conductor guarda el efectivo (menos los gastos, que salen de la caja). Lo cobrado con tarjeta
+  // y los otros ingresos (a crédito) los recibe el otro socio.
+  const guarda = aCent(f.efectivo) - aCent(f.gastos); // lo que guarda el conductor
+  const total = guarda + aCent(f.tarjeta) + aCent(f.otros);
   const suyo = Math.sign(total) * Math.round(Math.abs(total) * pctDe(porcentaje) / 100 + 1e-9); // su parte
   const base = guarda - suyo; // saldo antes de lo ingresado en el banco
   // Lo ingresado en el banco siempre rebaja la deuda: en «Te tengo» lo ingresa el conductor
