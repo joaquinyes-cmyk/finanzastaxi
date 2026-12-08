@@ -321,7 +321,7 @@ document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("cl
 
 document.querySelectorAll("[data-registrar]").forEach((b) => b.addEventListener("click", () => {
   tipoActual = b.dataset.registrar;
-  const titulos = { Gasto: "Registrar gasto", Efectivo: "Registrar cobro en efectivo", Tarjeta: "Registrar cobro con tarjeta" };
+  const titulos = { Ingreso: "Registrar otros ingresos", Gasto: "Registrar gasto", Efectivo: "Registrar cobro en efectivo", Tarjeta: "Registrar cobro con tarjeta" };
   $("dlg-titulo").textContent = titulos[tipoActual] || "Registrar " + tipoActual.toLowerCase();
   form.reset();
   avisar("");
@@ -378,7 +378,7 @@ form.addEventListener("submit", async (e) => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "No se pudo registrar");
     $("dlg-registro").close();
-    avisar(`✅ ${tipoActual} registrado: ${fmt.format(Number(data.monto))}`, "ok");
+    avisar(`✅ ${tipoActual === "Ingreso" ? "Otros ingresos" : tipoActual} registrado: ${fmt.format(Number(data.monto))}`, "ok");
     cargar();
   } catch (err) {
     if (err.message === "sesion") $("dlg-registro").close();
@@ -405,6 +405,7 @@ function pintar(r, pend) {
   $("v-tarjeta").textContent = fmt.format(r.tarjeta ?? 0);
   $("v-gastos").textContent = fmt.format(r.gastos);
   $("v-banco").textContent = fmt.format(r.banco);
+  $("v-otros").textContent = fmt.format(r.otros ?? 0);
   $("v-total").textContent = fmt.format(r.total);
   $("v-mitad").textContent = fmt.format(r.mitad);
   $("n-mitad").textContent = "½ " + pctTxt(r);
@@ -445,7 +446,7 @@ async function cargar() {
       const li = document.createElement("li");
       const info = document.createElement("div");
       info.className = "info";
-      info.textContent = m.tipo;
+      info.textContent = m.tipo === "Ingreso" ? "Otros ingresos" : m.tipo;
       if (m.nota) { const s = document.createElement("small"); s.textContent = m.nota; info.appendChild(s); }
       const monto = document.createElement("span");
       monto.className = "monto " + (m.tipo === "Ingreso en banco" ? "banco" : m.tipo);
@@ -800,11 +801,11 @@ async function datosBruto(mes) {
   const res = await api("/api/jornadas?mes=" + mes);
   if (!res.ok) throw new Error("No se pudo cargar");
   const r = (await res.json()).resumen || {};
-  const d = { efectivo: Number(r.efectivo || 0), tarjeta: Number(r.tarjeta || 0), gastos: Number(r.gastos || 0), bruto: brutoDe(r) };
+  const d = { efectivo: Number(r.efectivo || 0), tarjeta: Number(r.tarjeta || 0), otros: Number(r.otros || 0), gastos: Number(r.gastos || 0), bruto: brutoDe(r) };
   // La jornada abierta (la de hoy) también cuenta si es del mes pedido.
   const dia = jornadaActual?.fecha || hoy();
   if (resumen && dia.slice(0, 7) === mes) {
-    d.efectivo += Number(resumen.efectivo || 0); d.tarjeta += Number(resumen.tarjeta || 0);
+    d.efectivo += Number(resumen.efectivo || 0); d.tarjeta += Number(resumen.tarjeta || 0); d.otros += Number(resumen.otros || 0);
     d.gastos += Number(resumen.gastos || 0); d.bruto += brutoDe(resumen);
   }
   return d;
@@ -818,7 +819,7 @@ async function pintarBruto() {
     $("br-total").textContent = fmt.format(r2(d.bruto));
     const lista = $("br-detalle");
     lista.innerHTML = "";
-    for (const [t, v] of [["Efectivo", d.efectivo], ["Tarjeta", d.tarjeta], ["Gastos (no restados)", d.gastos]]) {
+    for (const [t, v] of [["Efectivo", d.efectivo], ["Tarjeta", d.tarjeta], ["Otros ingresos", d.otros], ["Gastos (no restados)", d.gastos]]) {
       const li = document.createElement("li");
       const info = document.createElement("div"); info.className = "info"; info.textContent = t;
       const m = document.createElement("span"); m.className = "monto"; m.textContent = fmt.format(r2(v));
