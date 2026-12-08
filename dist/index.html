@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5c400" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Finanzas Taxi" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Finanzas Taxi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <style>:root{--amarillo:#f5c400;--amarillo-osc:#b38f00;--negro:#141414;--gris:#6b6b6b;--fondo:#faf8f2;--verde:#1f8a4c;--rojo:#c0392b;--azul:#1f5fa8}*{box-sizing:border-box}body{background:var(--fondo);color:var(--negro);margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--negro);color:#fff;border-bottom:6px solid var(--amarillo);padding:1rem}header .fila{justify-content:space-between;align-items:center;gap:1rem;max-width:720px;margin:0 auto;display:flex}header h1{margin:0;font-size:1.3rem}header input{border:0;border-radius:8px;padding:.45rem .6rem;font-size:1rem}main{max-width:720px;margin:0 auto;padding:1.25rem 1rem 3rem}.panel{grid-template-columns:repeat(2,1fr);gap:.75rem;display:grid}@media (width>=560px){.panel{grid-template-columns:repeat(3,1fr)}}.boton{cursor:pointer;min-height:96px;font:inherit;text-align:left;color:var(--negro);background:#fff;border:0;border-radius:14px;flex-direction:column;align-items:flex-start;gap:.35rem;padding:1rem;display:flex;box-shadow:0 3px #0000001f,0 1px 4px #0000000f}.boton .nombre{font-size:1rem;font-weight:700}.boton .valor{font-variant-numeric:tabular-nums;font-size:1.35rem;font-weight:800}.boton.ingreso{border-left:6px solid var(--verde)}.boton.efectivo{border-left:6px solid #2e9d5b}.boton.pago-tarjeta{border-left:6px solid #7b4fc9}.boton.gasto{border-left:6px solid var(--rojo)}.boton.banco{border-left:6px solid var(--azul)}.boton.total{background:var(--negro);color:#fff}.boton.mitad{background:var(--amarillo);box-shadow:0 3px 0 var(--amarillo-osc)}.boton.saldo{border-left:6px solid #ccc}.boton.saldo.activo{border-left-color:var(--amarillo);background:#fff8d6}dialog{border:0;border-radius:16px;width:min(420px,92vw);padding:0}dialog::backdrop{background:#00000073}dialog form,dialog .contenido{gap:.8rem;padding:1.25rem;display:grid}dialog h2{margin:0;font-size:1.15rem}label{color:var(--gris);gap:.3rem;font-size:.9rem;display:grid}input{border:1px solid #ddd;border-radius:10px;padding:.7rem;font-size:1.05rem}.acciones{gap:.5rem;display:flex}.acciones button{cursor:pointer;border:0;border-radius:10px;flex:1;padding:.8rem;font-size:1rem;font-weight:600}.secundario{background:#eee}.detalle{color:#333;margin:0;line-height:1.5}#mensaje{min-height:1.2rem;margin:.9rem 0 0;font-size:.95rem}#mensaje.ok{color:var(--verde)}#mensaje.error{color:var(--rojo)}h3{margin:1.75rem 0 .5rem;font-size:1rem}ul{margin:0;padding:0;list-style:none}li{background:#fff;border-radius:10px;align-items:center;gap:.75rem;margin-bottom:.5rem;padding:.7rem .9rem;display:flex}li .info{flex:1}li .info small{color:var(--gris);display:block}li .monto{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}li .monto.Ingreso{color:var(--verde)}li .monto.Efectivo{color:#2e9d5b}li .monto.Tarjeta{color:#7b4fc9}li .monto.banco{color:var(--azul)}li .borrar{cursor:pointer;color:#999;background:0 0;border:0;padding:.25rem;font-size:1.1rem}.vacio{color:var(--gris)}.btn-registrar{background:var(--verde);color:#fff;width:100%;font:inherit;letter-spacing:.05em;cursor:pointer;border:0;border-radius:14px;margin-top:.75rem;padding:1rem;font-size:1.1rem;font-weight:800}.btn-registrar:disabled{opacity:.6;cursor:wait}.ayuda-registrar{color:#666;text-align:center;margin:.35rem 0 0;font-size:.85rem}.btn-recibo{width:100%;font:inherit;cursor:pointer;background:#fff;border:2px dashed #bbb;border-radius:14px;margin-top:.75rem;padding:.85rem;font-weight:700}li .recibo-item{cursor:pointer;background:0 0;border:0;padding:.25rem;font-size:1.05rem}.recibo{color:#111;background:#fffef8;border:1px solid #e6e1cf;border-radius:10px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem}.recibo h2{text-align:center;margin:0 0 .2rem;font-family:system-ui,sans-serif;font-size:1.1rem}.recibo .sub{text-align:center;color:var(--gris);margin:0 0 .75rem;font-size:.8rem}.recibo .linea{justify-content:space-between;gap:1rem;padding:.15rem 0;display:flex}.recibo .linea span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}.recibo .sep{border-top:1px dashed #bbb;margin:.5rem 0}.recibo .fuerte{font-weight:800}.recibo .nota{color:var(--gris);padding-left:.5rem;font-size:.8rem}.recibo .pie{text-align:center;color:var(--gris);margin:.75rem 0 0;font-size:.75rem}.acciones-recibo{grid-template-columns:1fr 1fr;gap:.5rem;display:grid}.acciones-recibo button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.75rem;font-weight:600}.whatsapp{color:#fff;background:#25d366}.gmail{color:#fff;background:#ea4335}@media print{body *{visibility:hidden!important}#dlg-recibo,#dlg-recibo #recibo,#dlg-recibo #recibo *{visibility:visible!important}#dlg-recibo{width:100%;max-width:none;box-shadow:none;margin:0;position:absolute;inset:0}#dlg-recibo::backdrop{display:none}#recibo{border:0;max-width:80mm;margin:0 auto}}.tarjeta{background:#fff;border-radius:16px;max-width:420px;margin:1rem auto;padding:1.25rem;box-shadow:0 1px 4px #00000014}.tarjeta form{gap:.8rem;display:grid}.tarjeta h2{margin:.25rem 0 0;font-size:1.15rem}.pestanas{background:#f0eee6;border-radius:10px;gap:.25rem;margin-bottom:.75rem;padding:.25rem;display:flex}.pestana{font:inherit;cursor:pointer;color:var(--gris);background:0 0;border:0;border-radius:8px;flex:1;padding:.6rem;font-weight:600}.pestana.activa{color:var(--negro);background:#fff;box-shadow:0 1px 2px #0000001a}.ancho{cursor:pointer;border:0;border-radius:10px;width:100%;padding:.85rem;font-size:1rem;font-weight:600}.enlace{color:var(--azul);font:inherit;cursor:pointer;background:0 0;border:0;padding:0;font-size:.9rem}#auth-mensaje{min-height:1.2rem;margin:.75rem 0 0;font-size:.95rem}#auth-mensaje.ok{color:var(--verde)}#auth-mensaje.error{color:var(--rojo)}.usuario{color:var(--gris);flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:1rem;font-size:.9rem;display:flex}.usuario strong{color:var(--negro);word-break:break-all}.botones-cuenta{gap:.4rem;display:flex}.chico{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:.45rem .7rem;font-size:.85rem}.dos-columnas{grid-template-columns:1fr 1fr;gap:.6rem;display:grid}.dos-columnas input{width:100%;min-width:0}.marca-manual{color:var(--amarillo-osc);font-size:.7rem;font-weight:600}.ayuda-saldo{color:var(--gris);margin:0;font-size:.8rem}#saldo-mensaje{min-height:1rem;color:var(--rojo);margin:0;font-size:.85rem}.historico{max-height:60vh;overflow-y:auto}.historico li{cursor:pointer;background:#f6f4ec;flex-wrap:wrap}.historico li .acc-dia{gap:.5rem;width:100%;display:flex}.historico li .acc-dia button{cursor:pointer;background:#fff;border:1.5px solid #d1d5db;border-radius:14px;flex:1;min-height:44px;font:700 .85rem inherit}.historico li .acc-dia .peligro{color:#b42318;border-color:#f1b8b2}.pct-rapidos{grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.6rem 0;display:grid}.pct-rapidos .chico.sel{background:var(--negro);color:var(--amarillo)}.mes-nav{justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem;display:flex}.mes-nav strong{text-transform:capitalize}.resumen-mes{background:var(--crema);border-radius:16px;margin:.2rem 0 .8rem;padding:.7rem .9rem;font-weight:700}.boton:disabled,.sin-socio .boton:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;filter:grayscale(.6)}.boton:disabled:active{transform:none}#vaciar-dia{margin:0 0 .6rem}.historico li .saldo-h{width:100%;color:var(--gris);font-size:.8rem}.boton .hoy{color:var(--gris);font-size:.75rem}.abonos{grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem;display:grid}.boton.abono{color:#fff;justify-content:center;min-height:72px}.boton.abono .nombre{letter-spacing:.03em;font-size:1.05rem}.boton.abono small{opacity:.9;font-size:.78rem}.boton.te-he-pagado{background:#8a5a00;box-shadow:0 3px #5c3c00}.boton.me-has-pagado{background:var(--verde);box-shadow:0 3px #145c33}.total-grande{text-align:center;font-variant-numeric:tabular-nums;margin:0;font-size:2rem;font-weight:800}.fila-input{align-items:end;gap:.5rem;display:flex}.fila-input label{flex:1}.fila-input input{width:100%;min-width:0}.fila-input button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.75rem .9rem;font-weight:600}#lista-pagos{max-height:30vh;overflow-y:auto}#lista-pagos li{background:#f6f4ec;font-size:.9rem}#mt-mensaje{min-height:1rem;color:var(--rojo);margin:0;font-size:.85rem}.aviso-dia{border-left:6px solid var(--amarillo);background:#fff8d6;border-radius:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin:0 0 1rem;padding:.7rem .9rem;font-size:.9rem;display:flex}.btn-mes{background:var(--negro);color:#fff;width:100%;font:inherit;cursor:pointer;border:0;border-radius:14px;margin-top:.75rem;padding:.9rem;font-weight:700}#mes-mensaje{min-height:1rem;color:var(--rojo);margin:0;font-size:.85rem}.codigo-grande{text-align:center;letter-spacing:.06em;word-break:break-all;-webkit-user-select:all;user-select:all;background:#f6f4ec;border-radius:10px;margin:0;padding:.9rem;font:700 1.35rem ui-monospace,monospace}#dlg-ayuda{max-height:88vh;overflow-y:auto}.ayuda{gap:.6rem;padding:1.25rem;display:grid}.ayuda details{background:#fff;border:1px solid #e3dfd0;border-radius:10px;padding:.6rem .8rem}.ayuda summary{cursor:pointer;font-weight:700}.ayuda details[open] summary{margin-bottom:.5rem}.ayuda,.ayuda>*{min-width:0}.ayuda p,.ayuda li{color:#333;overflow-wrap:anywhere;margin:.35rem 0;font-size:.95rem;line-height:1.5}.ayuda ol,.ayuda ul{margin:.3rem 0;padding-left:1.4rem}.ayuda ol{list-style:decimal}.ayuda li{background:0 0;border-radius:0;margin:.35rem 0;padding:0;display:list-item}.ayuda .aviso{border-left:5px solid var(--amarillo);background:#fff8d6;border-radius:8px;padding:.5rem .7rem}.ayuda-enlace{text-align:center;margin:.75rem 0 0}:root{--fondo:#f3f4f6;--tinta:#111827;--suave:#5b6472;--crema:#fff3b8}body{background:var(--fondo);color:var(--tinta);-webkit-font-smoothing:antialiased;font-family:Plus Jakarta Sans,system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--amarillo);color:var(--negro);padding:max(1rem, env(safe-area-inset-top)) 1.1rem 3.2rem;border:0;border-radius:0 0 32px 32px}header h1{letter-spacing:-.02em;align-items:center;gap:.7rem;font-size:1.3rem;font-weight:800;display:flex}header h1 img{border-radius:12px;box-shadow:0 4px 10px #14141440}header input{color:var(--negro);background:#ffffffb3;font-weight:700}main{margin-top:-2.2rem;position:relative}main#auth{margin-top:-1.6rem}.tarjeta{border-radius:28px;padding:1.4rem 1.25rem;box-shadow:0 18px 40px #1118271a,0 2px 6px #1118270f}.tarjeta h2{letter-spacing:-.01em;font-size:1.35rem;font-weight:800}label{color:#4b5563;font-weight:700}input{background:var(--fondo);color:var(--tinta);border:1.5px solid #0000;border-radius:16px;min-height:52px;padding:.85rem 1rem;font-weight:600}input:focus-visible{border-color:var(--negro);background:#fff;outline:0}.pestanas{background:var(--fondo);border-radius:16px;padding:.25rem}.pestana{border-radius:12px;min-height:44px;font-weight:700}.pestana.activa{background:var(--negro);color:var(--amarillo);box-shadow:none}.ancho{border-radius:18px;min-height:54px;font-size:1.05rem;font-weight:800}.principal{background:var(--negro);color:var(--amarillo)}.secundario{color:var(--tinta);background:#fff;border:1.5px solid #d1d5db!important}.enlace{color:#1f2937;text-underline-offset:3px;min-height:44px;padding:0 .5rem;font-weight:700;text-decoration:underline}.ayuda-enlace .enlace{background:#fff;border:1.5px solid #e5e7eb;border-radius:18px;justify-content:center;align-items:center;gap:.4rem;width:100%;min-height:52px;text-decoration:none;display:inline-flex}.usuario{color:var(--suave);background:#fff;border-radius:22px;padding:.8rem 1rem;box-shadow:0 2px 6px #1118270f}.usuario strong{color:var(--tinta)}.chico{border-radius:14px;min-height:44px;padding:.45rem .8rem;font-weight:700}.aviso-dia{background:var(--crema);border-left:0;border-radius:18px;font-weight:600}.panel{gap:.8rem}.boton{background:#fff;border-radius:22px;min-height:104px;padding:1rem 1.05rem;box-shadow:0 2px 6px #1118270f;border-left:0!important}.boton:active{transform:scale(.98);box-shadow:0 1px 3px #11182714}.boton .nombre{color:var(--suave);font-size:.95rem;font-weight:700}.boton .valor{letter-spacing:-.02em;color:var(--tinta);font-size:1.45rem;font-weight:800}.boton.efectivo .valor,.boton.pago-tarjeta .valor,.boton.banco .valor{color:var(--tinta)}.boton.gasto .valor{color:#b42318}.boton.total{background:var(--negro);grid-column:1/-1;min-height:120px;box-shadow:0 18px 36px #1118272e}.boton.total .nombre{color:#d1d5db;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}.boton.total .valor{color:var(--amarillo);letter-spacing:-.03em;font-size:2.4rem}.boton.totalmes{border:2px solid var(--amarillo);background:#fff;grid-column:1/-1;min-height:96px}.boton.totalmes .valor{font-size:1.8rem}.boton.mitad{background:var(--crema);grid-column:1/-1;min-height:88px;box-shadow:0 2px 6px #1118270f}.boton.mitad .nombre{color:#374151}.boton.saldo.activo{background:var(--crema)}.boton.saldo:not(.activo) .valor{color:#6b7280}.boton .hoy{color:var(--suave);font-weight:600}.boton.abono{background:var(--negro);min-height:76px;box-shadow:none;border-radius:20px}.boton.abono .nombre{color:var(--amarillo)}.boton.abono small{color:#e5e7eb;opacity:1}.boton.te-he-pagado,.boton.me-has-pagado{background:var(--negro);box-shadow:none}.btn-recibo{min-height:52px;color:var(--tinta);border:1.5px solid #d1d5db;border-radius:18px;font-weight:800}.btn-registrar{background:var(--amarillo);color:var(--negro);border-radius:22px;min-height:62px;font-weight:800;box-shadow:0 10px 20px #f5c40059}.ayuda-registrar{color:var(--suave)}.btn-mes{background:var(--negro);color:var(--amarillo);border-radius:18px;min-height:52px;font-weight:800}h3{font-size:1.05rem;font-weight:800}li{border-radius:18px;padding:.8rem 1rem;box-shadow:0 2px 6px #1118270d}li .monto.Efectivo,li .monto.Tarjeta,li .monto.banco,li .monto.Ingreso{color:var(--tinta)}li .monto.Gasto{color:#b42318}dialog{border-radius:28px;box-shadow:0 24px 60px #1118274d}dialog h2{font-weight:800}.acciones button{border-radius:16px;min-height:48px;font-weight:800}.secundario.acciones,.acciones .secundario{background:var(--fondo);border:0!important}.ayuda details{border-color:#e5e7eb;border-radius:16px}.historico li{background:var(--fondo)}:focus-visible{outline:3px solid var(--negro);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{transition:none!important}}[hidden]{display:none!important}</style>
+  <script type="module" crossorigin src="/assets/index-3wPyGfak.js"></script>
+</head>
+<body>
+  <header>
+    <div class="fila">
+      <h1><img src="/logo.svg" alt="" width="40" height="40" />Finanzas Taxi</h1>
+      <input id="fecha" type="date" aria-label="Día de la jornada" title="Día de la jornada: elige un día anterior para cargarlo" hidden />
+    </div>
+  </header>
+
+  <main id="auth" hidden>
+    <div class="tarjeta">
+      <div class="pestanas" role="tablist">
+        <button type="button" class="pestana activa" data-modo="login">Entrar</button>
+        <button type="button" class="pestana" data-modo="signup">Crear cuenta</button>
+      </div>
+      <form id="form-auth">
+        <h2 id="auth-titulo">Entrar a tu cuenta</h2>
+        <div id="campos-registro" class="dos-columnas" hidden>
+          <label>Nombre
+            <input name="nombre" type="text" autocomplete="given-name" maxlength="60" />
+          </label>
+          <label>Apellido
+            <input name="apellido" type="text" autocomplete="family-name" maxlength="60" />
+          </label>
+        </div>
+        <label>Correo electrónico
+          <input name="email" type="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" required />
+        </label>
+        <label id="campo-password">Contraseña
+          <input name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" minlength="6" required />
+        </label>
+        <button class="principal ancho" type="submit" id="auth-enviar">Entrar</button>
+        <button class="enlace" type="button" id="olvide">¿Olvidaste tu contraseña?</button>
+      </form>
+      <form id="form-nueva" hidden>
+        <h2>Nueva contraseña</h2>
+        <label>Escribe tu nueva contraseña
+          <input name="password" type="password" autocomplete="new-password" minlength="6" required />
+        </label>
+        <button class="principal ancho" type="submit">Guardar contraseña</button>
+      </form>
+      <form id="form-recuperar" hidden>
+        <h2>Recuperar contraseña</h2>
+        <p class="detalle">Escribe tu correo, el código de recuperación que guardaste y una contraseña nueva.</p>
+        <label>Correo electrónico
+          <input name="email" type="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" required />
+        </label>
+        <label>Código de recuperación
+          <input name="codigo" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required />
+        </label>
+        <label>Contraseña nueva
+          <input name="password" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" minlength="6" required />
+        </label>
+        <button class="principal ancho" type="submit">Cambiar contraseña</button>
+        <button class="enlace" type="button" id="recuperar-volver">Volver</button>
+      </form>
+      <p id="auth-mensaje"></p>
+      <p class="ayuda-enlace"><button class="enlace" type="button" data-ayuda>❓ Ayuda</button></p>
+    </div>
+  </main>
+
+  <main id="app" hidden>
+    <div class="usuario">
+      <span>👤 <strong id="usuario-email"></strong></span>
+      <span class="botones-cuenta">
+        <button type="button" class="secundario chico" data-ayuda>❓ Ayuda</button>
+        <button type="button" class="secundario chico" id="codigo-recuperacion" hidden>🔑 Código</button>
+        <button type="button" class="secundario chico" id="descargar">⬇️ Descargar copia</button>
+        <button type="button" class="secundario chico" id="salir">Salir</button>
+      </span>
+    </div>
+    <div class="aviso-dia" id="aviso-dia" hidden>
+      <span>📅 Cargando un día anterior: <strong id="aviso-dia-fecha"></strong></span>
+      <button type="button" class="secundario chico" id="volver-hoy">Volver a hoy</button>
+    </div>
+    <section class="panel">
+      <button class="boton efectivo" data-registrar="Efectivo" type="button">
+        <span class="nombre">💶 Efectivo</span><span class="valor" id="v-efectivo">0,00</span>
+      </button>
+      <button class="boton pago-tarjeta" data-registrar="Tarjeta" type="button">
+        <span class="nombre">💳 Tarjeta</span><span class="valor" id="v-tarjeta">0,00</span>
+      </button>
+      <button class="boton gasto" data-registrar="Gasto" type="button">
+        <span class="nombre">⛽ Gastos</span><span class="valor" id="v-gastos">0,00</span>
+      </button>
+      <button class="boton banco" data-registrar="Ingreso en banco" type="button">
+        <span class="nombre">🏦 Ingreso en banco</span><span class="valor" id="v-banco">0,00</span>
+      </button>
+      <button class="boton otros" data-registrar="Ingreso" type="button">
+        <span class="nombre">➕ OTROS INGRESOS</span><span class="valor" id="v-otros">0,00</span>
+      </button>
+      <button class="boton total" data-info="total" type="button">
+        <span class="nombre">📊 Total del día</span><span class="valor" id="v-total">0,00</span>
+      </button>
+      <button class="boton totalmes" id="b-totalmes" type="button" title="Suma de los totales de cada jornada del mes; puedes ponerla a cero cuando quieras">
+        <span class="nombre">📈 Total del mes</span><span class="valor" id="v-totalmes">0,00</span>
+        <span class="hoy" id="h-totalmes"></span>
+      </button>
+      <button class="boton totalmes" id="b-bruto" type="button" title="Lo cobrado en el mes antes de descontar gastos">
+        <span class="nombre">💰 Ingresos brutos del mes</span><span class="valor" id="v-bruto">0,00</span>
+        <span class="hoy">Efectivo + tarjeta + otros ingresos, sin gastos</span>
+      </button>
+      <button class="boton saldo" id="b-tetengo" data-saldo="teTengo" type="button" title="Pendiente acumulado hasta que se abone con «Te he pagado»">
+        <span class="nombre">🤝 Te tengo <small class="marca-manual" hidden>✍️ manual</small></span><span class="valor" id="v-tetengo">0,00</span>
+        <span class="hoy" id="h-tetengo">Hoy: 0,00</span>
+      </button>
+      <button class="boton saldo" id="b-metienes" data-saldo="meTienes" type="button" title="Pendiente acumulado hasta que se abone con «Me has pagado»">
+        <span class="nombre">🙋 Me tienes <small class="marca-manual" hidden>✍️ manual</small></span><span class="valor" id="v-metienes">0,00</span>
+        <span class="hoy" id="h-metienes">Hoy: 0,00</span>
+      </button>
+      <button class="boton mitad" id="b-mitad" type="button" title="Toca para cambiar el porcentaje de hoy">
+        <span class="nombre" id="n-mitad">½ 50%</span><span class="valor" id="v-mitad">0,00</span>
+      </button>
+    </section>
+    <section class="abonos">
+      <button class="boton abono te-he-pagado" data-abono="teTengo" type="button">
+        <span class="nombre">💸 TE HE PAGADO</span><small>Descuenta de «Te tengo»</small>
+      </button>
+      <button class="boton abono me-has-pagado" data-abono="meTienes" type="button">
+        <span class="nombre">💵 ME HAS PAGADO</span><small>Descuenta de «Me tienes»</small>
+      </button>
+    </section>
+    <button type="button" class="btn-recibo" id="ver-pagado" style="width:100%">💶 Cuánto me han pagado (mes)</button>
+    <div class="dos-columnas">
+      <button type="button" class="btn-recibo" id="recibo-dia">🧾 Recibo del día</button>
+      <button type="button" class="btn-recibo" id="ver-historico">📚 Histórico</button>
+    </div>
+    <button type="button" class="btn-registrar" id="registrar-jornada">✅ REGISTRAR</button>
+    <p class="ayuda-registrar">Cierra la jornada actual y comienza una nueva. Para cargar un día anterior, cambia la fecha de arriba.</p>
+    <div class="dos-columnas">
+      <button type="button" class="btn-mes" id="cierre-mes">📅 CIERRE DE MES</button>
+      <button type="button" class="btn-mes" id="resumen-fechas">🗓️ RESUMEN POR FECHAS</button>
+    </div>
+    <p id="mensaje"></p>
+
+    <h3 id="titulo-lista">Registros del día</h3>
+    <button class="secundario chico" id="vaciar-dia" type="button" hidden>🧹 Vaciar el día y empezar de nuevo</button>
+    <ul id="lista"><li class="vacio">Cargando…</li></ul>
+  </main>
+
+  <dialog id="dlg-registro">
+    <form method="dialog" id="form-registro">
+      <h2 id="dlg-titulo">Registrar</h2>
+      <label>Monto
+        <input name="monto" type="number" step="0.01" min="0.01" inputmode="decimal" required />
+      </label>
+      <label>Nota (opcional)
+        <input name="nota" type="text" maxlength="500" />
+      </label>
+      <div class="acciones">
+        <button class="secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="principal" type="submit">Registrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-recibo">
+    <div class="contenido">
+      <div id="recibo" class="recibo"></div>
+      <div class="acciones-recibo">
+        <button type="button" class="principal" id="r-imprimir">🖨️ Imprimir</button>
+        <button type="button" class="whatsapp" id="r-whatsapp">💬 WhatsApp</button>
+        <button type="button" class="gmail" id="r-gmail">📧 Gmail</button>
+        <button type="button" class="secundario" id="r-email">✉️ Email</button>
+        <button type="button" class="secundario" id="r-compartir" hidden>📤 Compartir</button>
+      </div>
+      <button type="button" class="enlace" data-cerrar>Cerrar</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-mes">
+    <form id="form-mes">
+      <h2>📅 Cierre de mes</h2>
+      <p class="detalle">Resumen de todas las jornadas registradas en el mes: efectivo, tarjeta, gastos, total, 50%, banco y saldo entre socios.</p>
+      <label>Mes
+        <input name="mes" type="month" required />
+      </label>
+      <p id="mes-mensaje"></p>
+      <div class="acciones">
+        <button class="secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="principal" type="submit">Ver resumen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-rango">
+    <form id="form-rango">
+      <h2>🗓️ Resumen por fechas</h2>
+      <p class="detalle">Resumen de las jornadas registradas entre dos fechas: efectivo, tarjeta, gastos, total, 50%, banco, saldo entre socios y abonos hechos.</p>
+      <div class="dos-columnas">
+        <label>Desde
+          <input name="desde" type="date" required />
+        </label>
+        <label>Hasta
+          <input name="hasta" type="date" required />
+        </label>
+      </div>
+      <div class="acciones-recibo">
+        <button type="button" class="secundario" data-atajo="semana">Esta semana</button>
+        <button type="button" class="secundario" data-atajo="7">Últimos 7 días</button>
+        <button type="button" class="secundario" data-atajo="30">Últimos 30 días</button>
+        <button type="button" class="secundario" data-atajo="anio">Este año</button>
+      </div>
+      <p id="rango-mensaje" class="error"></p>
+      <div class="acciones">
+        <button class="secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="principal" type="submit">Ver resumen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-saldo">
+    <form id="form-saldo">
+      <h2>🤝 Te tengo / 🙋 Me tienes</h2>
+      <p class="detalle" id="saldo-explicacion"></p>
+      <p class="ayuda-saldo">Se calcula solo con lo que registras: efectivo + tarjeta − gastos, según tu porcentaje. Lo pendiente no se borra al registrar la jornada: solo baja con «Te he pagado» o «Me has pagado».</p>
+      <div class="acciones">
+        <button class="principal" type="button" data-cerrar>Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-abono">
+    <div class="contenido">
+      <h2 id="ab-titulo">💸 Te he pagado</h2>
+      <p class="ayuda-saldo" id="ab-pendiente-txt">Pendiente</p>
+      <p class="total-grande" id="mt-total">0,00</p>
+      <p class="ayuda-saldo" id="mt-detalle"></p>
+      <p class="resumen-mes" id="ab-mes" hidden></p>
+      <form class="fila-input" id="form-pago">
+        <label id="ab-etiqueta">Monto pagado
+          <input name="pago" type="number" step="0.01" min="0.01" inputmode="decimal" required />
+        </label>
+        <button class="principal" type="submit">Abonar</button>
+      </form>
+      <label>Nota (opcional)
+        <input id="ab-nota" type="text" maxlength="500" />
+      </label>
+      <form class="fila-input" id="form-total">
+        <label>Fijar el pendiente a mano
+          <input name="total" type="number" step="0.01" min="0" inputmode="decimal" required />
+        </label>
+        <button class="secundario" type="submit">Guardar</button>
+      </form>
+      <p id="mt-mensaje"></p>
+      <h3 style="margin:0">Abonos y ajustes</h3>
+      <ul id="lista-pagos"></ul>
+      <div class="acciones"><button class="secundario" type="button" data-cerrar>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-bruto">
+    <div class="contenido">
+      <h2>💰 Ingresos brutos</h2>
+      <div class="mes-nav">
+        <button type="button" class="chico secundario" id="br-ant" aria-label="Mes anterior">‹</button>
+        <strong id="br-mes"></strong>
+        <button type="button" class="chico secundario" id="br-sig" aria-label="Mes siguiente">›</button>
+      </div>
+      <p class="detalle">Cobrado en el mes, antes de gastos</p>
+      <p class="total-grande" id="br-total">0,00</p>
+      <ul class="historico" id="br-detalle"></ul>
+      <p class="detalle">Incluye las jornadas registradas y, en el mes actual, la de hoy.</p>
+      <div class="acciones"><button class="principal" type="button" data-cerrar>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-pagado">
+    <div class="contenido">
+      <h2>💶 Pagos del mes</h2>
+      <div class="mes-nav">
+        <button type="button" class="chico secundario" id="pg-ant" aria-label="Mes anterior">‹</button>
+        <strong id="pg-mes"></strong>
+        <button type="button" class="chico secundario" id="pg-sig" aria-label="Mes siguiente">›</button>
+      </div>
+      <p class="detalle">Me han pagado</p>
+      <p class="total-grande" id="pg-total">0,00</p>
+      <p class="detalle" id="pg-otro"></p>
+      <ul id="pg-lista" class="historico"></ul>
+      <div class="acciones"><button class="principal" type="button" data-cerrar>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-historico">
+    <div class="contenido">
+      <h2>📚 Histórico de jornadas</h2>
+      <button type="button" class="btn-recibo" id="pagado-historico" style="width:100%;margin-bottom:.6rem">💶 Cuánto me han pagado (mes)</button>
+      <ul id="lista-historico" class="historico"><li class="vacio">Cargando…</li></ul>
+      <div class="acciones"><button class="secundario" type="button" data-cerrar>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-codigo">
+    <form id="form-codigo">
+      <h2>🔑 Código de recuperación</h2>
+      <p class="detalle">Si olvidas tu contraseña, este código te deja poner una nueva sin necesidad de correo. Si generas uno nuevo, el anterior deja de valer.</p>
+      <label>Tu contraseña actual
+        <input name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required />
+      </label>
+      <p class="detalle" id="codigo-error" style="color: var(--rojo)"></p>
+      <div class="acciones">
+        <button class="secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="principal" type="submit">Generar código</button>
+      </div>
+    </form>
+    <div class="contenido" id="codigo-resultado" hidden>
+      <h2 id="codigo-titulo">Guarda tu código</h2>
+      <p class="detalle">Guárdalo ahora en un sitio seguro, por ejemplo en las notas del móvil. No se vuelve a mostrar y lo necesitarás si olvidas la contraseña.</p>
+      <p class="codigo-grande" id="codigo-valor"></p>
+      <p class="detalle" id="codigo-copiado"></p>
+      <div class="acciones">
+        <button class="secundario" type="button" id="codigo-copiar">Copiar</button>
+        <button class="principal" type="button" data-cerrar>Ya lo guardé</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-ayuda">
+    <div class="ayuda">
+      <h2>❓ Ayuda</h2>
+
+      <details>
+        <summary>🔓 Olvidé mi contraseña o no puedo entrar</summary>
+        <ol>
+          <li>En la pantalla de entrada, escribe tu <strong>correo</strong> y pulsa <strong>«¿Olvidaste tu contraseña?»</strong>.</li>
+          <li>Escribe el <strong>código de recuperación</strong> que guardaste y una <strong>contraseña nueva</strong> (mínimo 6 caracteres).</li>
+          <li>Entrarás directamente. La app te dará un <strong>código nuevo</strong>: guárdalo, porque el anterior ya no vale.</li>
+        </ol>
+        <p class="aviso"><strong>¿Perdiste también el código?</strong> Pídele al administrador de la app que restablezca tu contraseña. Te dará una contraseña provisional y un código nuevo. Tus registros no se pierden.</p>
+      </details>
+
+      <details>
+        <summary>🔑 Generar o cambiar mi código de recuperación</summary>
+        <ol>
+          <li>Entra en tu cuenta y pulsa <strong>🔑 Código</strong> (arriba, junto a «Ayuda»).</li>
+          <li>Escribe tu contraseña actual y pulsa <strong>Generar código</strong>.</li>
+          <li><strong>Guárdalo ya</strong>, por ejemplo en las notas del móvil. Solo se muestra una vez.</li>
+        </ol>
+        <p>Si generas uno nuevo, el anterior deja de valer. Conviene tenerlo hecho <strong>antes</strong> de olvidar la contraseña.</p>
+      </details>
+
+      <details>
+        <summary>⚽ La app no abre durante un partido de fútbol</summary>
+        <p>En España, mientras hay partidos, algunos operadores (Movistar, Vodafone, Orange, DIGI…) bloquean direcciones de internet de Cloudflare, donde está alojada la app. <strong>No es un fallo de la app y no se pierde ningún dato.</strong></p>
+        <p><strong>Solución rápida:</strong></p>
+        <ol>
+          <li>Instala la app gratuita <strong>1.1.1.1</strong> de Cloudflare (App Store o Google Play).</li>
+          <li>Ábrela y activa el interruptor de <strong>WARP</strong>.</li>
+          <li>Vuelve a abrir Finanzas Taxi. Al terminar, puedes apagar WARP.</li>
+        </ol>
+        <p>Otras opciones: cualquier VPN, o esperar a que termine el partido. Para comprobar si hay bloqueo: <strong>hayahora.futbol</strong>.</p>
+        <p class="aviso">Si la app no llega a abrir, esta ayuda tampoco se verá. Guarda estas instrucciones por si acaso.</p>
+      </details>
+
+      <details>
+        <summary>📲 Instalar la app en el móvil</summary>
+        <p><strong>iPhone (con Safari):</strong> pulsa Compartir (el cuadrado con la flecha) y elige <strong>Añadir a pantalla de inicio</strong>.</p>
+        <p><strong>Android (con Chrome):</strong> pulsa el menú ⋮ y elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</p>
+      </details>
+
+      <details>
+        <summary>💾 Copia de seguridad de mis registros</summary>
+        <p>Pulsa <strong>⬇️ Descargar copia</strong> para bajar todos tus registros en un archivo que abre Excel.</p>
+      </details>
+
+      <div class="acciones"><button class="principal" type="button" data-cerrar>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-totalmes">
+    <div class="contenido">
+      <h2>📈 Total del mes</h2>
+      <p class="total-grande" id="tm-valor">0,00</p>
+      <p class="detalle" id="tm-detalle"></p>
+      <p class="detalle">Suma los totales de las jornadas del mes (ya registradas y la de hoy). Es solo para ver cómo vas: el cierre de mes y el resumen por fechas siguen calculándose por su cuenta y no cambian al poner a cero.</p>
+      <div class="acciones">
+        <button class="secundario" type="button" id="tm-reset">Poner a cero</button>
+        <button class="principal" type="button" data-cerrar>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-porcentaje">
+    <form method="dialog" id="form-porcentaje">
+      <h2>¿A qué porcentaje trabajas hoy?</h2>
+      <p class="detalle">Es lo que te toca a ti de lo ganado (después de gastos). Con él se calcula «Te tengo» y «Me tienes».</p>
+      <div class="pct-rapidos">
+        <button type="button" class="chico secundario" data-pct="40">40 %</button>
+        <button type="button" class="chico secundario" data-pct="45">45 %</button>
+        <button type="button" class="chico secundario" data-pct="50">50 %</button>
+        <button type="button" class="chico secundario" data-pct="55">55 %</button>
+        <button type="button" class="chico secundario" data-pct="60">60 %</button>
+      </div>
+      <label>Otro porcentaje
+        <input name="pct" id="pct-input" type="number" step="0.5" min="1" max="100" inputmode="decimal" required />
+      </label>
+      <p id="pct-mensaje" class="error"></p>
+      <div class="acciones">
+        <button class="secundario" type="button" data-cerrar>Ahora no</button>
+        <button class="principal" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-info">
+    <div class="contenido">
+      <h2 id="info-titulo"></h2>
+      <p class="detalle" id="info-texto"></p>
+      <div class="acciones"><button class="principal" type="button" data-cerrar>Entendido</button></div>
+    </div>
+  </dialog>
+
+</body>
+</html>
