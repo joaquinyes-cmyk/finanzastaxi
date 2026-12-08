@@ -350,7 +350,7 @@ async function identidad(req, env, ruta) {
 /* ---------- Datos: jornadas, registros y abonos (/api/*) ---------- */
 
 // "Ingreso" ya no se registra desde la app, pero los registros antiguos siguen sumando.
-const TIPOS = ["Efectivo", "Tarjeta", "Gasto", "Ingreso en banco"];
+const TIPOS = ["Efectivo", "Tarjeta", "Gasto", "Ingreso en banco", "Ingreso"]; // "Ingreso" = otros ingresos
 const FECHA_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const hoy = () => new Date().toISOString().slice(0, 10);
